@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>채민아 생일 축하해! 🍀</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e8f5e9;
+            font-family: 'Pretendard', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 전체 편지 컨테이너 */
+        .container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        /* 편지 봉투 몸통 */
+        .envelope {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #a5d6a7;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 3; /* 편지보다 위에 위치 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* 봉투 옆면/아랫면 입체감 (선택 사항) */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 110px solid #c8e6c9;
+            z-index: 4;
+        }
+
+        /* 봉투 덮개 */
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #81c784;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5; /* 가장 위에 위치 */
+        }
+
+        /* 네잎클로버 스티커 */
+        .clover-sticker {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 45px;
+            z-index: 6;
+            transition: opacity 0.4s;
+        }
+
+        /* 실제 편지지 */
+        .letter {
+            position: absolute;
+            top: 5px;
+            left: 15px;
+            width: 290px;
+            height: 190px;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            transition: transform 0.8s ease;
+            z-index: 2; /* 봉투 몸통(3)보다 아래에 숨겨둠 */
+            overflow-y: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* 열렸을 때 애니메이션 */
+        .container.open .lid {
+            transform: rotateX(180deg);
+            z-index: 1; /* 열리면 뒤로 가도록 함 */
+        }
+
+        .container.open .letter {
+            /* 위로 250px만큼 올라가고 크기도 커짐 */
+            transform: translateY(-260px) scale(1.1); 
+            height: 400px;
+            z-index: 10; /* 봉투 밖으로 나오면 가장 앞으로 */
+        }
+
+        .container.open .clover-sticker {
+            opacity: 0;
+        }
+
+        /* 텍스트 스타일 */
+        h2 { font-size: 1.1rem; color: #2e7d32; margin-top: 0; }
+        p { font-size: 0.9rem; line-height: 1.7; color: #444; white-space: pre-wrap; }
+
+        .hint {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: #2e7d32;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mailContainer" onclick="toggleLetter()">
+        <div class="lid"></div>
+        <div class="clover-sticker">🍀</div>
+        <div class="envelope"></div>
+        
+        <div class="letter">
+            <h2>To. 채민이에게 🍀</h2>
+            <p>채민아 늦었지만 생일축하해! 
+너랑 친구가 된지 벌써 2년이 넘었네.. 
+처음 너랑 만나게 되어서 친구가 된 건 정말 운명적이었던 것 같어.. 
+
+어떻게 너랑 만났을까.. 내가 대학교 와서 처음으로 사귄 친구가 되어줘서 고마워. 지금은 룸메가 아니지만 너랑 보낸 2년이 정말 즐거웠어!
+
+너랑 성격적으로 잘 맞아서 편했을 뿐만 아니라 너의 행동과 마인드에서 많은 것을 배웠던 것 같아. 내가 누군가에게 의지를 잘 못하는 편인데 너한테 만큼은 가족한테 말 못할 비밀도 다 말해버렸던 것 같아ㅋㅋ 너가 너무 편해졌고 매일 보다보니까 가족처럼 느껴져.
+
+채민이랑 다음 기회가 있다면 또 룸메를 하고 싶어! 나는 아마 너보다 더 잘 맞는 룸메를 만날 기회가 없을 거야.. 채민이가 나를 이제 떠.나갔지만.. 슬퍼하지 않을게....!!! 
+
+우리는 졸업하고도 만날 거잖아! 
+너랑 다시 룸메를 할 날이 오면 좋겠다 ㅎㅎ 앞으로도 잘 부탁해! </p>
+        </div>
+
+        <div class="hint">클로버를 눌러봐!</div>
+    </div>
+
+    <script>
+        function toggleLetter() {
+            document.getElementById('mailContainer').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
